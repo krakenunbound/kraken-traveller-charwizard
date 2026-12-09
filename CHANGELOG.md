@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0-beta4 (2026-12-09)
+
+- **Fix:** after **Create Character** closes the wizard, a Traveller built without the window open (by the Kraken Agent Bridge or another script) never started its careers. The first career choice then failed with an error about `term`. Moving to the Careers page now starts the first term whether or not the window is open; reopening the window shows the term in progress.
+
 ## 1.0-beta3 (2026-10-23)
 
 - **Fix:** the wizard's two settings in the Options window (Traveller Wizard group) had blank names. They now read **Players may reroll characteristics** and **Rules printing (education and anagathics values)**. The settings themselves worked all along; only their labels were missing.

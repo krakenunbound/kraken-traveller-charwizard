@@ -113,11 +113,15 @@ function getWindow()
 	return _w;
 end
 
+-- The build moves on with or without the window open (after Create Character
+-- closes it, the next Traveller's careers must still begin); only the page
+-- switch needs the window.
 function showTab(sTab)
-	if not _w then return; end
-	for _, v in ipairs(TABS) do
-		local c = _w["sub_" .. v];
-		if c then c.setVisible(v == sTab); end
+	if _w then
+		for _, v in ipairs(TABS) do
+			local c = _w["sub_" .. v];
+			if c then c.setVisible(v == sTab); end
+		end
 	end
 	S.tab = sTab;
 	if sTab == "careers" and not S.started and isReadyForCareers() then
